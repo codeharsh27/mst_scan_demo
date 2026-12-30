@@ -85,7 +85,9 @@ export function AppShell({ children }: AppShellProps) {
         <Footer />
       </div>
 
-      <MobileBottomNav />
+      <Suspense fallback={null}>
+        <MobileBottomNav />
+      </Suspense>
     </MotionConfig>
   );
 }
