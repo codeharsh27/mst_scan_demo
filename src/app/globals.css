@@ -9,18 +9,18 @@
   /* Surfaces (Default = Mainnet Tech Light) */
   --bg-page: #F3F5F8;
   --bg-glass-shell: rgba(255, 255, 255, 0.88);
-  --border-glass-shell: rgba(20, 20, 20, 0.08);
+  --border-glass-shell: rgba(20, 20, 20, 0.14);
   --shadow-shell: 0 24px 64px rgba(15, 23, 42, 0.10);
   --shell-blur: 0px;
   --shell-saturate: 100%;
 
   --bg-navbar: rgba(255, 255, 255, 0.96);
   --bg-sidebar: rgba(255, 255, 255, 0.96);
-  --border-sidebar: rgba(20, 20, 20, 0.08);
+  --border-sidebar: rgba(20, 20, 20, 0.12);
 
   --bg-panel: rgba(255, 255, 255, 0.96);
   --bg-panel-soft: rgba(255, 255, 255, 0.92);
-  --border-panel: rgba(20, 20, 20, 0.08);
+  --border-panel: rgba(20, 20, 20, 0.12);
   --panel-blur: 0px;
 
   --network-bg-image: none;
@@ -102,16 +102,16 @@
   /* Mainnet Tech Dark Surfaces */
   --bg-page: #111318;
   --bg-glass-shell: rgba(24, 27, 34, 0.86);
-  --border-glass-shell: rgba(255, 255, 255, 0.09);
+  --border-glass-shell: rgba(255, 255, 255, 0.16);
   --shadow-shell: 0 30px 80px rgba(0, 0, 0, 0.55);
 
   --bg-navbar: rgba(24, 27, 34, 0.96);
   --bg-sidebar: rgba(24, 27, 34, 0.96);
-  --border-sidebar: rgba(255, 255, 255, 0.09);
+  --border-sidebar: rgba(255, 255, 255, 0.14);
 
   --bg-panel: rgba(28, 31, 38, 0.96);
   --bg-panel-soft: rgba(28, 31, 38, 0.96);
-  --border-panel: rgba(255, 255, 255, 0.09);
+  --border-panel: rgba(255, 255, 255, 0.14);
 
   --network-bg-image: none;
   --network-accent: #60A5FA;
@@ -201,14 +201,14 @@ html.dark[data-network="mainnet"][data-has-tech-dark-bg="true"] {
 html[data-network="testnet"] {
   --bg-page: #F6F4F1;
   --bg-glass-shell: rgba(255, 255, 255, 0.92);
-  --border-glass-shell: rgba(255, 255, 255, 0.70);
+  --border-glass-shell: rgba(20, 20, 20, 0.14);
   --shadow-shell: 0 30px 80px rgba(80, 40, 30, 0.25);
   --bg-navbar: rgba(255, 255, 255, 0.94);
   --bg-sidebar: rgba(255, 255, 255, 0.96);
-  --border-sidebar: rgba(255, 255, 255, 0.60);
+  --border-sidebar: rgba(20, 20, 20, 0.12);
   --bg-panel: rgba(255, 255, 255, 0.95);
   --bg-panel-soft: rgba(255, 255, 255, 0.92);
-  --border-panel: rgba(255, 255, 255, 0.80);
+  --border-panel: rgba(20, 20, 20, 0.12);
   --network-bg-image: url("/coral-bg.jpg");
   --network-accent: #FF7A66;
   --chart-line: #FF7A66;
@@ -217,14 +217,14 @@ html[data-network="testnet"] {
 html.dark[data-network="testnet"] {
   --bg-page: #141211;
   --bg-glass-shell: rgba(28, 25, 23, 0.70);
-  --border-glass-shell: rgba(255, 255, 255, 0.09);
+  --border-glass-shell: rgba(255, 255, 255, 0.16);
   --shadow-shell: 0 30px 80px rgba(0, 0, 0, 0.55);
   --bg-navbar: rgba(30, 27, 25, 0.95);
   --bg-sidebar: rgba(30, 27, 25, 0.96);
-  --border-sidebar: rgba(255, 255, 255, 0.09);
+  --border-sidebar: rgba(255, 255, 255, 0.14);
   --bg-panel: rgba(33, 30, 28, 0.96);
   --bg-panel-soft: rgba(33, 30, 28, 0.96);
-  --border-panel: rgba(255, 255, 255, 0.09);
+  --border-panel: rgba(255, 255, 255, 0.14);
   --bg-surface: #211E1C;
   --bg-hover: #35302D;
   --bg-active-pill: #35302D;

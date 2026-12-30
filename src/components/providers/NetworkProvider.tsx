@@ -84,7 +84,7 @@ export function NetworkProvider({
     } else {
       if (techAssets.hasLightBg) toPreload.push("/tech-light.jpg");
       if (techAssets.hasDarkBg) toPreload.push("/tech-dark.jpg");
-      if (techAssets.hasHero) toPreload.push("/tech-hero.jpg");
+      toPreload.push("/tech-hero-light.jpg", "/tech-hero-dark.jpg");
     }
     toPreload.forEach((src) => {
       const img = new window.Image();
