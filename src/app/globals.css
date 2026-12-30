@@ -6,21 +6,25 @@
   /* Frame Spacing (0px on < 768px mobile full-bleed, 32px on >= 768px) */
   --frame-gap: 0px;
 
-  /* Surfaces */
-  --bg-page: #F6F4F1;
-  --bg-glass-shell: rgba(255, 255, 255, 0.92);
-  --border-glass-shell: rgba(255, 255, 255, 0.70);
-  --shadow-shell: 0 30px 80px rgba(80, 40, 30, 0.25);
+  /* Surfaces (Default = Mainnet Tech Light) */
+  --bg-page: #F3F5F8;
+  --bg-glass-shell: rgba(255, 255, 255, 0.88);
+  --border-glass-shell: rgba(20, 20, 20, 0.08);
+  --shadow-shell: 0 24px 64px rgba(15, 23, 42, 0.10);
   --shell-blur: 0px;
   --shell-saturate: 100%;
 
+  --bg-navbar: rgba(255, 255, 255, 0.96);
   --bg-sidebar: rgba(255, 255, 255, 0.96);
-  --border-sidebar: rgba(255, 255, 255, 0.60);
+  --border-sidebar: rgba(20, 20, 20, 0.08);
 
-  --bg-panel: rgba(255, 255, 255, 0.95);
+  --bg-panel: rgba(255, 255, 255, 0.96);
   --bg-panel-soft: rgba(255, 255, 255, 0.92);
-  --border-panel: rgba(255, 255, 255, 0.80);
+  --border-panel: rgba(20, 20, 20, 0.08);
   --panel-blur: 0px;
+
+  --network-bg-image: none;
+  --network-accent: #2563EB;
 
   --bg-surface: #FFFFFF;
   --bg-hover: rgba(0, 0, 0, 0.04);
@@ -39,8 +43,8 @@
   --btn-primary-text: #FFFFFF;
   --accent-link: #1D4ED8;
   --accent-hash: #1D4ED8;
-  --focus-ring: #1D4ED8;
-  --chart-line: #FF7A66;
+  --focus-ring: #2563EB;
+  --chart-line: #2563EB;
 
   --control-border: #CFC8C3;
   --control-border-hover: #A39B95;
@@ -95,22 +99,26 @@
 .dark {
   color-scheme: dark;
 
-  /* Warm Charcoal Surfaces (exact layout parity with light mode) */
-  --bg-page: #141211;
-  --bg-glass-shell: rgba(28, 25, 23, 0.70);
+  /* Mainnet Tech Dark Surfaces */
+  --bg-page: #111318;
+  --bg-glass-shell: rgba(24, 27, 34, 0.86);
   --border-glass-shell: rgba(255, 255, 255, 0.09);
   --shadow-shell: 0 30px 80px rgba(0, 0, 0, 0.55);
 
-  --bg-sidebar: rgba(30, 27, 25, 0.96);
+  --bg-navbar: rgba(24, 27, 34, 0.96);
+  --bg-sidebar: rgba(24, 27, 34, 0.96);
   --border-sidebar: rgba(255, 255, 255, 0.09);
 
-  --bg-panel: rgba(33, 30, 28, 0.96);
-  --bg-panel-soft: rgba(33, 30, 28, 0.96);
+  --bg-panel: rgba(28, 31, 38, 0.96);
+  --bg-panel-soft: rgba(28, 31, 38, 0.96);
   --border-panel: rgba(255, 255, 255, 0.09);
 
-  --bg-surface: #211E1C;
-  --bg-hover: #35302D;
-  --bg-active-pill: #35302D;
+  --network-bg-image: none;
+  --network-accent: #60A5FA;
+
+  --bg-surface: #1C1F26;
+  --bg-hover: #2A2E38;
+  --bg-active-pill: #2A2E38;
   --border-active-pill: rgba(255, 255, 255, 0.09);
   --shadow-pill: 0 4px 14px rgba(0, 0, 0, 0.35);
 
@@ -125,8 +133,8 @@
   --btn-primary-text: #1A1716;
   --accent-link: #7FB0FF;
   --accent-hash: #7FB0FF;
-  --focus-ring: #7FB0FF;
-  --chart-line: #FF7A66;
+  --focus-ring: #60A5FA;
+  --chart-line: #60A5FA;
 
   --control-border: #4A433F;
   --control-border-hover: #6B625D;
@@ -178,6 +186,55 @@
   --scrollbar-thumb-hover: #4A433F;
 }
 
+/* Mainnet optional tech background images (when present in public/) */
+html[data-network="mainnet"][data-has-tech-light-bg="true"]:not(.dark) {
+  --network-bg-image: url("/tech-light.jpg");
+  --bg-scrim: transparent;
+}
+
+html.dark[data-network="mainnet"][data-has-tech-dark-bg="true"] {
+  --network-bg-image: url("/tech-dark.jpg");
+  --bg-scrim: rgba(0, 0, 0, 0.28);
+}
+
+/* Testnet = Coral Theme (Light & Dark) */
+html[data-network="testnet"] {
+  --bg-page: #F6F4F1;
+  --bg-glass-shell: rgba(255, 255, 255, 0.92);
+  --border-glass-shell: rgba(255, 255, 255, 0.70);
+  --shadow-shell: 0 30px 80px rgba(80, 40, 30, 0.25);
+  --bg-navbar: rgba(255, 255, 255, 0.94);
+  --bg-sidebar: rgba(255, 255, 255, 0.96);
+  --border-sidebar: rgba(255, 255, 255, 0.60);
+  --bg-panel: rgba(255, 255, 255, 0.95);
+  --bg-panel-soft: rgba(255, 255, 255, 0.92);
+  --border-panel: rgba(255, 255, 255, 0.80);
+  --network-bg-image: url("/coral-bg.jpg");
+  --network-accent: #FF7A66;
+  --chart-line: #FF7A66;
+}
+
+html.dark[data-network="testnet"] {
+  --bg-page: #141211;
+  --bg-glass-shell: rgba(28, 25, 23, 0.70);
+  --border-glass-shell: rgba(255, 255, 255, 0.09);
+  --shadow-shell: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --bg-navbar: rgba(30, 27, 25, 0.95);
+  --bg-sidebar: rgba(30, 27, 25, 0.96);
+  --border-sidebar: rgba(255, 255, 255, 0.09);
+  --bg-panel: rgba(33, 30, 28, 0.96);
+  --bg-panel-soft: rgba(33, 30, 28, 0.96);
+  --border-panel: rgba(255, 255, 255, 0.09);
+  --bg-surface: #211E1C;
+  --bg-hover: #35302D;
+  --bg-active-pill: #35302D;
+  --network-bg-image: url("/coral-bg.jpg");
+  --network-accent: #FF7A66;
+  --chart-line: #FF7A66;
+  --bg-scrim: rgba(14, 12, 11, 0.78);
+  --hero-filter: brightness(0.6) saturate(0.85);
+}
+
 @media (min-width: 768px) {
   :root {
     --frame-gap: 32px;
@@ -188,14 +245,28 @@
 
   :root:not(.dark) {
     --bg-glass-shell: rgba(255, 255, 255, 0.45);
-    --bg-sidebar: rgba(255, 255, 255, 0.92);
-    --bg-panel: rgba(255, 255, 255, 0.90);
+    --bg-navbar: rgba(255, 255, 255, 0.88);
+    --bg-panel: rgba(255, 255, 255, 0.82);
     --bg-panel-soft: rgba(255, 255, 255, 0.82);
   }
 
   .dark {
+    --bg-glass-shell: rgba(20, 20, 24, 0.55);
+    --bg-navbar: rgba(20, 20, 24, 0.88);
+    --bg-panel: rgba(20, 20, 24, 0.85);
+    --bg-panel-soft: rgba(20, 20, 24, 0.85);
+  }
+
+  html[data-network="testnet"]:not(.dark) {
+    --bg-glass-shell: rgba(255, 255, 255, 0.45);
+    --bg-navbar: rgba(255, 255, 255, 0.92);
+    --bg-panel: rgba(255, 255, 255, 0.90);
+    --bg-panel-soft: rgba(255, 255, 255, 0.82);
+  }
+
+  html.dark[data-network="testnet"] {
     --bg-glass-shell: rgba(28, 25, 23, 0.70);
-    --bg-sidebar: rgba(30, 27, 25, 0.96);
+    --bg-navbar: rgba(30, 27, 25, 0.95);
     --bg-panel: rgba(33, 30, 28, 0.96);
     --bg-panel-soft: rgba(33, 30, 28, 0.96);
   }
@@ -227,7 +298,12 @@ body {
 
 .coral-backdrop {
   position: relative;
-  background: url("/coral-bg.jpg") center / cover no-repeat fixed;
+  background-color: var(--bg-page);
+  background-image: var(--network-bg-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .coral-backdrop::before {

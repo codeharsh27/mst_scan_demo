@@ -28,6 +28,8 @@ import {
   Wallet,
 } from "@phosphor-icons/react";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { useNetwork } from "@/components/providers/NetworkProvider";
+import { getApiBaseUrl } from "@/lib/network";
 
 const FILTERS: ReadonlyArray<{
   label:
@@ -126,6 +128,7 @@ function SearchResultIcon({
 
 export function HeaderSearch() {
   const router = useRouter();
+  const { network } = useNetwork();
   const shouldReduceMotion = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -274,7 +277,7 @@ export function HeaderSearch() {
       setSearchStatus("loading");
       try {
         const res = await fetch(
-          `https://mstscan.com/api/v2/search?q=${encodeURIComponent(q)}`,
+          `${getApiBaseUrl(network)}/search?q=${encodeURIComponent(q)}`,
           { signal: AbortSignal.timeout(4500) }
         );
         if (!res.ok) {
@@ -291,7 +294,7 @@ export function HeaderSearch() {
     }, 220);
 
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, network]);
 
   // Build navigable items list for ArrowUp / ArrowDown
   const navigableItems = useMemo(() => {
@@ -376,7 +379,7 @@ export function HeaderSearch() {
     // Live API lookup for token / domain / general search (no artificial delay)
     try {
       const res = await fetch(
-        `https://mstscan.com/api/v2/search?q=${encodeURIComponent(q)}`,
+        `${getApiBaseUrl(network)}/search?q=${encodeURIComponent(q)}`,
         { signal: AbortSignal.timeout(5000) }
       );
       if (!res.ok) throw new Error("Search failed");

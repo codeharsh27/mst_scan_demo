@@ -10,12 +10,15 @@ import { Address } from "@/components/ui/AddressAndHash";
 import { Tag } from "@/components/ui/StatusAndTag";
 import { Pagination } from "@/components/ui/Pagination";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { useNetwork } from "@/components/providers/NetworkProvider";
+import { getApiBaseUrl } from "@/lib/network";
 
 interface BlocksTableClientProps {
   initialBlocks: DetailedBlock[];
 }
 
 export function BlocksTableClient({ initialBlocks }: BlocksTableClientProps) {
+  const { network } = useNetwork();
   const [blocks, setBlocks] = useState<DetailedBlock[]>(initialBlocks);
   const [nextPageParams, setNextPageParams] = useState<Record<string, string | number> | null>(null);
   const [historyStack, setHistoryStack] = useState<DetailedBlock[][]>([]);
@@ -34,7 +37,7 @@ export function BlocksTableClient({ initialBlocks }: BlocksTableClientProps) {
       }
       const query = qs.toString();
       const res = await fetch(
-        `https://mstscan.com/api/v2/blocks${query ? `?${query}` : ""}`,
+        `${getApiBaseUrl(network)}/blocks${query ? `?${query}` : ""}`,
         { signal: AbortSignal.timeout(7000) }
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

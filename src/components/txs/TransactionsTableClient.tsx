@@ -13,6 +13,8 @@ import { Pagination } from "@/components/ui/Pagination";
 import { Tabs } from "@/components/ui/Tabs";
 import { Select } from "@/components/ui/FormControls";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { useNetwork } from "@/components/providers/NetworkProvider";
+import { getApiBaseUrl } from "@/lib/network";
 
 interface TransactionsTableClientProps {
   initialItems: TransactionItem[];
@@ -42,6 +44,7 @@ export function TransactionsTableClient({
   initialNextPageParams,
   initialIsLive,
 }: TransactionsTableClientProps) {
+  const { network } = useNetwork();
   const [items, setItems] = useState<TransactionItem[]>(initialItems);
   const [nextPageParams, setNextPageParams] = useState<Record<
     string,
@@ -78,7 +81,7 @@ export function TransactionsTableClient({
       }
       const query = qs.toString();
       const res = await fetch(
-        `https://mstscan.com/api/v2/transactions${query ? `?${query}` : ""}`,
+        `${getApiBaseUrl(network)}/transactions${query ? `?${query}` : ""}`,
         { signal: AbortSignal.timeout(7000) }
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

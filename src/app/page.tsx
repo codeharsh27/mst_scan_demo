@@ -1,8 +1,11 @@
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 import { StatsGlassCard } from "@/components/home/StatsGlassCard";
 import { LatestBlocks } from "@/components/home/LatestBlocks";
 import { LatestTxns } from "@/components/home/LatestTxns";
+import { HeroBanner } from "@/components/home/HeroBanner";
 import { getExplorerHomeData } from "@/lib/api/fetchExplorer";
+import { NETWORK_COOKIE_NAME, parseNetwork } from "@/lib/network";
 import { formatNumber } from "@/lib/utils/format";
 import {
   FALLBACK_BLOCKS,
@@ -17,12 +20,14 @@ function DashboardContent({
   transactions,
   chartData,
   isLive,
+  networkLabel,
 }: {
   stats: typeof FALLBACK_STATS;
   blocks: typeof FALLBACK_BLOCKS;
   transactions: typeof FALLBACK_TXS;
   chartData: typeof FALLBACK_CHART;
   isLive: boolean;
+  networkLabel: string;
 }) {
   const avgBlockTimeSec = ((stats.average_block_time || 3000) / 1000).toFixed(1);
   const gasGwei = stats.gas_prices?.average ?? 1;
@@ -45,7 +50,7 @@ function DashboardContent({
                   : "bg-[var(--status-pending)]"
               }`}
             />
-            <span>{isLive ? "MST Mainnet Live" : "Snapshot data"}</span>
+            <span>{isLive ? `${networkLabel} Live` : "Snapshot data"}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
@@ -71,15 +76,8 @@ function DashboardContent({
         </div>
       </div>
 
-      {/* Hero Window: 140px on mobile, 240px on >= 768px */}
-      <div
-        aria-hidden="true"
-        className="h-[140px] md:h-[240px] w-full rounded-[18px] bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('/coral-bg.jpg')",
-          filter: "var(--hero-filter)",
-        }}
-      />
+      {/* Hero Window: 140px on mobile, 240px on >= 768px (switches by network) */}
+      <HeroBanner />
 
       {/* Row 1: no overlap on mobile (< 768px), overlaps hero's lower edge on >= 768px */}
       <div className="relative z-10 mt-3 md:-mt-14">
@@ -104,6 +102,8 @@ function DashboardContent({
 }
 
 async function ExplorerDashboard() {
+  const cookieStore = await cookies();
+  const network = parseNetwork(cookieStore.get(NETWORK_COOKIE_NAME)?.value);
   const { stats, blocks, transactions, chartData, isLive } =
     await getExplorerHomeData();
 
@@ -114,6 +114,7 @@ async function ExplorerDashboard() {
       transactions={transactions}
       chartData={chartData}
       isLive={isLive}
+      networkLabel={network === "testnet" ? "MST Testnet" : "MST Mainnet"}
     />
   );
 }
@@ -129,6 +130,7 @@ export default function HomePage() {
             transactions={FALLBACK_TXS}
             chartData={FALLBACK_CHART}
             isLive={false}
+            networkLabel="MST Mainnet"
           />
         }
       >

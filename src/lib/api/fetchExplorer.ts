@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { getApiBaseUrl, NETWORK_COOKIE_NAME, parseNetwork } from "@/lib/network";
 import {
   BlockItem,
   DailyTxPoint,
@@ -9,11 +11,20 @@ import {
   TransactionItem,
 } from "./blockscout";
 
-const BASE_URL = "https://mstscan.com/api/v2";
+async function getServerBaseUrl(): Promise<string> {
+  try {
+    const cookieStore = await cookies();
+    const network = parseNetwork(cookieStore.get(NETWORK_COOKIE_NAME)?.value);
+    return getApiBaseUrl(network);
+  } catch {
+    return getApiBaseUrl("mainnet");
+  }
+}
 
 async function safeFetchJson<T>(path: string, fallback: T): Promise<T> {
   try {
-    const res = await fetch(`${BASE_URL}${path}`, {
+    const baseUrl = await getServerBaseUrl();
+    const res = await fetch(`${baseUrl}${path}`, {
       next: { revalidate: 10 },
       signal: AbortSignal.timeout(7000),
     });
