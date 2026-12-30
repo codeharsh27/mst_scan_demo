@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="oceanBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a293a" />
+      <stop offset="35%" stop-color="#0c3a50" />
+      <stop offset="68%" stop-color="#092738" />
+      <stop offset="100%" stop-color="#0f1014" />
+    </linearGradient>
+
+    <radialGradient id="sunGlow1" cx="28%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#29a9d6" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#135d7d" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#092738" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="sunGlow2" cx="68%" cy="5%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#0e4a67" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#092738" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="rayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0e4a67" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="reefBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#133344" />
+      <stop offset="100%" stop-color="#0b151e" />
+    </linearGradient>
+
+    <linearGradient id="coralAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b4f2b" stop-opacity="0.88" />
+      <stop offset="55%" stop-color="#4e2a1a" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#141318" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="coralRust" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#703e2a" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#35221c" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0f1014" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="bottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f1014" stop-opacity="0" />
+      <stop offset="55%" stop-color="#0f1014" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0f1014" stop-opacity="1" />
+    </linearGradient>
+
+    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="microBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.5" />
+    </filter>
+  </defs>
+
+  <!-- Ocean base -->
+  <rect width="1600" height="520" fill="url(#oceanBg)" />
+  <rect width="1600" height="520" fill="url(#sunGlow1)" />
+  <rect width="1600" height="520" fill="url(#sunGlow2)" />
+
+  <!-- Volumetric underwater light rays -->
+  <g filter="url(#softBlur)">
+    <polygon points="180,0 320,0 520,420 260,420" fill="url(#rayGrad)" />
+    <polygon points="480,0 590,0 790,420 560,420" fill="url(#rayGrad)" />
+    <polygon points="860,0 1010,0 1160,420 930,420" fill="url(#rayGrad)" />
+    <polygon points="1180,0 1300,0 1480,420 1280,420" fill="url(#rayGrad)" />
+  </g>
+
+  <!-- Distant reef silhouettes -->
+  <path d="M0,330 Q140,285 260,315 T540,295 T820,320 T1120,285 T1400,310 L1600,295 L1600,520 L0,520 Z" fill="url(#reefBack)" opacity="0.85" />
+
+  <!-- Midground coral ridge -->
+  <path d="M0,360 C90,330 160,310 250,335 C340,360 390,310 470,322 C560,335 640,365 730,330 C820,295 920,340 1020,325 C1120,310 1220,350 1340,318 C1440,292 1520,325 1600,340 L1600,520 L0,520 Z" fill="url(#coralRust)" />
+
+  <!-- Foreground textured coral formations -->
+  <g opacity="0.95">
+    <path d="M-20,420 C60,360 120,355 180,385 C235,412 285,360 365,375 C445,390 485,355 565,378 C645,400 710,365 790,390 C870,415 940,360 1040,380 C1140,400 1210,360 1300,382 C1390,405 1480,365 1620,395 L1620,520 L-20,520 Z" fill="url(#coralAmber)" />
+  </g>
+
+  <!-- Organic coral cluster highlights -->
+  <g fill="#a16236" opacity="0.35" filter="url(#microBlur)">
+    <ellipse cx="145" cy="395" rx="68" ry="24" />
+    <ellipse cx="420" cy="382" rx="85" ry="26" />
+    <ellipse cx="695" cy="396" rx="74" ry="22" />
+    <ellipse cx="995" cy="385" rx="90" ry="25" />
+    <ellipse cx="1325" cy="392" rx="88" ry="24" />
+  </g>
+
+  <!-- Subtle small golden reef fish silhouettes -->
+  <g fill="#d97706" opacity="0.72">
+    <path d="M352,162 Q362,155 372,162 Q362,169 352,162 M370,162 L378,157 L378,167 Z" />
+    <path d="M1070,210 Q1079,204 1087,210 Q1079,216 1070,210 M1085,210 L1092,206 L1092,214 Z" />
+    <path d="M1392,238 Q1403,230 1414,238 Q1403,246 1392,238 M1412,238 L1420,232 L1420,244 Z" />
+  </g>
+
+  <!-- Floating ocean particles -->
+  <g fill="#bae6fd" opacity="0.28">
+    <circle cx="240" cy="140" r="1.5" />
+    <circle cx="490" cy="195" r="1.2" />
+    <circle cx="720" cy="110" r="1.8" />
+    <circle cx="940" cy="175" r="1.3" />
+    <circle cx="1160" cy="128" r="1.5" />
+    <circle cx="1350" cy="160" r="1.2" />
+  </g>
+
+  <!-- Seamless bottom fade into #0f1014 -->
+  <rect y="260" width="1600" height="260" fill="url(#bottomFade)" />
+</svg>
